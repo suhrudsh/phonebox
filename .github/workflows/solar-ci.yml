@@ -1,0 +1,74 @@
+name: solar-ci
+
+# The fork's own checks, so the theme branch gets a pass/fail that means something. Upstream's "build" workflow still
+# runs everything (all four desktop agents, installers, 1,400+ UI tests), which is slow and always red here, because a
+# handful of its tests assert the stock default look that this theme replaces. Disable "build" in the Actions tab if you
+# do not want it; nothing here depends on it.
+#
+#   apk  builds the debug APK (about 4 minutes) and uploads it as the "phonebox-apk" artifact
+#   ui   upstream's UI tests plus tools/ui-tests/solar-theme.spec.js, minus the tests listed below
+
+on:
+  push:
+    branches: [theme/solar-glass]
+  pull_request:
+    branches: [theme/solar-glass]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Build the debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --console=plain
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phonebox-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  ui:
+    name: UI tests (theme-aware)
+    runs-on: ubuntu-24.04
+    env:
+      # Upstream tests that assert the stock default theme, which Solar Glass replaces on purpose. Each is matched by
+      # (part of) its title; the list is exact, so a renamed test fails again and shows up, and a new failure is new:
+      #   glass appearance is opt-in...                 the default card has no glass background; ours has
+      #   the default theme keeps the original metric colours / switching themes without reload...   teal/purple metrics; ours are Apple blue/green
+      #   a widget title typed in Turkish...            titles are upper-cased; ours are sentence case
+      #   the colon is dimmed on odd seconds...         the clock colon blinks; ours stays lit
+      #   desktop settings font and font size...        hard-codes the stock 11px title (22px at 200%); ours is 13px
+      # solar-theme.spec.js covers what the theme does instead.
+      SKIP: 'glass appearance is opt-in, translucent|the default theme keeps the original metric colours|switching themes without reload rebuilds stat and meter colours|a widget title typed in Turkish uses Turkish capitals|the colon is dimmed on odd seconds|desktop settings font and font size controls preview'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Install Playwright
+        working-directory: tools/ui-tests
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Run the tests against the web demo
+        working-directory: tools/ui-tests
+        run: npx playwright test --grep-invert "$SKIP"
+        env:
+          CI: '1'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: ui-test-report
+          path: |
+            ui-test-report/
+            tools/ui-tests/test-results/
