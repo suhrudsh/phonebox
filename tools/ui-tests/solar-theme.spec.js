@@ -79,3 +79,34 @@ test('the theme follows the font-size setting', async ({ page }) => {
   await page.goto('/panel/');
   await expect.poll(async () => parseFloat(await css(page.locator('.w-checklist .w-title'), 'fontSize'))).toBeCloseTo(base * 1.5, 0);
 });
+
+test.describe('the sky follows the sun (theme-solar.js)', () => {
+  test.use({ timezoneId: 'Asia/Kolkata' });
+  const brightness = (css) => { const m = css.match(/rgba\((\d+),(\d+),(\d+)/); return +m[1] + +m[2] + +m[3]; };
+  const sky = async (page, iso) => {
+    await page.clock.setFixedTime(new Date(iso));
+    await show(page, [{ id: 'clk', type: 'clock', x: 0, y: 0, w: 6, h: 4, options: {} }]);
+    return page.evaluate(() => document.documentElement.style.getPropertyValue('--sky'));
+  };
+
+  test('night is dark, midday is blue, dusk runs from indigo to orange', async ({ page }) => {
+    const night = await sky(page, '2026-12-06T20:00:00Z'); // 01:30 in Pune
+    const noon = await sky(page, '2026-12-06T06:30:00Z');  // 12:00
+    const dusk = await sky(page, '2026-12-06T12:05:00Z');  // 17:35
+    expect(night).toContain('linear-gradient(180deg,');
+    expect(brightness(night.split(',').slice(1, 4).join(','))).toBeLessThan(120);
+    const top = noon.match(/rgba\((\d+),(\d+),(\d+)/).slice(1).map(Number);
+    expect(top[2]).toBeGreaterThan(top[0] + 60); // blue, not red
+    const stops = [...dusk.matchAll(/rgba\((\d+),(\d+),(\d+),1\) (\d+)%/g)];
+    expect(stops.length).toBe(11);
+    const first = stops[0].slice(1, 4).map(Number), last = stops[10].slice(1, 4).map(Number);
+    expect(last[0]).toBeGreaterThan(first[0] + 120); // the horizon is orange, the zenith is not
+    expect(last[2]).toBeLessThan(last[0] - 100);
+  });
+
+  test('the sky is a real gradient on the page and the glass cards tint with it', async ({ page }) => {
+    await sky(page, '2026-12-06T12:05:00Z');
+    expect(await css(page.locator('body'), 'backgroundImage')).toContain('linear-gradient');
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-a'))).toMatch(/^rgba\(\d+,\d+,\d+,0\.34\)$/);
+  });
+});
