@@ -101,6 +101,55 @@
     root.setProperty('--date', rgb(mix(stops[1], [136, 148, 255], .75), 1));
   }
 
+  // fill the clock card: the digits (sized for the widest time, "00:00" plus the seconds and am/pm column) span the card,
+  // and the date is sized to the same width. Solved together against the room in the card, so nothing jumps at 10:00.
+  function nat(el, set) { // natural width and height of an element at 100px, measured on a hidden copy
+    var c = el.cloneNode(true);
+    if (set) set(c);
+    c.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:auto;white-space:nowrap;display:' + (el.classList.contains('clock') ? 'grid' : 'inline-block') + ';font-size:100px;margin:0;text-overflow:clip;overflow:visible;max-width:none';
+    el.parentNode.appendChild(c);
+    var r = [c.offsetWidth, c.offsetHeight];
+    el.parentNode.removeChild(c);
+    return r;
+  }
+  function fitClock() {
+    if (document.documentElement.getAttribute('data-theme') !== 'default') return;
+    var boxes = document.querySelectorAll('.w-clock');
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i], clock = box.querySelector(':scope > .clock'), date = box.querySelector(':scope > .date');
+      if (!clock || !box.clientWidth) continue;
+      var cs = getComputedStyle(box);
+      var availW = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var availH = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      for (var c = box.firstElementChild; c; c = c.nextElementSibling) {
+        if (c === clock || c === date || c.offsetParent === null) continue;
+        var m = getComputedStyle(c);
+        availH -= c.offsetHeight + parseFloat(m.marginTop) + parseFloat(m.marginBottom);
+      }
+      var cr = nat(clock, function (p) {
+        var hh = p.querySelector('.hh'), mm = p.querySelector('.mm');
+        if (hh) hh.textContent = '00'; if (mm) mm.textContent = '00';
+      });
+      var showDate = date && date.offsetParent !== null && date.textContent.trim();
+      var dr = showDate ? nat(date) : null;
+      var dm = showDate ? getComputedStyle(date) : null;
+      if (showDate) availH -= parseFloat(dm.marginTop) + parseFloat(dm.marginBottom);
+      if (!cr[0] || !cr[1] || availW <= 0 || availH <= 0) continue;
+      // clock font c: width cr0*c/100 <= availW; height cr1*c/100 + date height (date font = clock width / dr0) <= availH
+      var perPx = (cr[1] + (dr ? dr[1] / dr[0] * cr[0] : 0)) / 100;
+      var px = Math.floor(Math.min(availW / (cr[0] / 100), availH / perPx) * .98);
+      if (px < 20) continue;
+      if (clock.dataset.fit !== String(px)) { clock.style.fontSize = px + 'px'; clock.dataset.fit = String(px); }
+      if (dr) {
+        var dpx = Math.max(10, Math.floor(cr[0] * px / 100 / dr[0] * 100 * 10) / 10);
+        if (date.dataset.fit !== String(dpx)) { date.style.fontSize = dpx + 'px'; date.dataset.fit = String(dpx); }
+      }
+    }
+  }
+  fitClock();
+  setInterval(fitClock, 1500);
+  window.addEventListener('resize', fitClock);
+
   update();
   setInterval(update, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
