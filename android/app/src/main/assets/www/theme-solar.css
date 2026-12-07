@@ -131,3 +131,5 @@ html[data-theme="default"] body:not(.controls-top):not(.pagebar-docked) #dots:no
 /* the page name shown while swiping: the same frosted glass as the dots, a little further from the edge */
 html[data-theme="default"] body:not(.controls-top) #ptitle { top: 14px; }
 html[data-theme="default"] #ptitle { color: #fff; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgba(255, 255, 255, .28); }
+/* equal margins on all four sides (the dots no longer sit under the cards); a docked page bar keeps upstream's spacing */
+html[data-theme="default"] body:not(.pagebar-docked) .page { padding-top: var(--edge); padding-bottom: var(--edge); }
