@@ -122,3 +122,7 @@ html[data-theme="default"] .w[data-widget-shadow="false"] .key { box-shadow: non
 
 /* the control deck widgets (media remote, power controls, ...) are dense and measured by upstream's tests: keep their vertical room */
 html[data-theme="default"] .w.control-deck { padding: 9px 14px; }
+
+/* page dots: out of sight until a page change (theme-solar.js adds body.dots-peek for a moment); a docked page bar stays */
+html[data-theme="default"] body:not(.pagebar-docked) #dots { opacity: 0; transition: opacity .35s; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgba(255, 255, 255, .28); }
+html[data-theme="default"] body.dots-peek:not(.pagebar-docked) #dots { opacity: 1; }

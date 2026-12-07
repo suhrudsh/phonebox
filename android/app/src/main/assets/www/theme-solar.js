@@ -178,6 +178,33 @@
   function tidyAll() { document.querySelectorAll('.w-clock .hh, .w-clock .date').forEach(tidy); }
   tidyAll();
 
+  // page dots: hidden until the page changes, then shown for a few seconds. Upstream's own page-bar modes are untouched
+  // (a docked bar stays; "hidden" stays hidden).
+  var peekTimer = 0, lastPage = -1;
+  function currentPage() {
+    var dots = document.querySelectorAll('#dots .dot');
+    for (var i = 0; i < dots.length; i++) if (dots[i].classList.contains('on')) return i;
+    return -1;
+  }
+  function peek() {
+    document.body.classList.add('dots-peek');
+    clearTimeout(peekTimer);
+    peekTimer = setTimeout(function () { document.body.classList.remove('dots-peek'); }, 2500);
+  }
+  function watchDots() {
+    var dots = document.getElementById('dots');
+    if (!dots) { setTimeout(watchDots, 500); return; }
+    lastPage = currentPage();
+    new MutationObserver(function () {
+      var now = currentPage();
+      if (now !== -1 && lastPage !== -1 && now !== lastPage) peek();
+      if (now !== -1) lastPage = now;
+    }).observe(dots, { attributes: true, attributeFilter: ['class'], subtree: true });
+    // a press on the dots (when they are showing) keeps them up
+    dots.addEventListener('pointerdown', function () { if (document.body.classList.contains('dots-peek')) peek(); }, true);
+  }
+  watchDots();
+
   fitClock();
   setInterval(fitClock, 1500);
   window.addEventListener('resize', fitClock);
