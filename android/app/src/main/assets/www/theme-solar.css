@@ -128,3 +128,6 @@ html[data-theme="default"] body:not(.pagebar-docked) #dots { opacity: 0; transit
 html[data-theme="default"] body.dots-peek:not(.pagebar-docked) #dots { opacity: 1; }
 /* lift the bottom dots off the screen edge (the display corners are 44px round); side and top placements keep upstream's position */
 html[data-theme="default"] body:not(.controls-top):not(.pagebar-docked) #dots:not(.dots-vertical):not(.pb-vertical) { bottom: 10px; }
+/* the page name shown while swiping: the same frosted glass as the dots, a little further from the edge */
+html[data-theme="default"] body:not(.controls-top) #ptitle { top: 14px; }
+html[data-theme="default"] #ptitle { color: #fff; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgba(255, 255, 255, .28); }
