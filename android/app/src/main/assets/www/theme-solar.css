@@ -9,10 +9,11 @@
 html[data-theme="default"] {
   /* centre the grid: the camera-side inset would otherwise widen only one margin */
   --edge: 14px;
-  --pad-l: max(var(--edge), env(safe-area-inset-left), env(safe-area-inset-right));
+  --cutout-gap: 5px; /* breathing room between the camera hole and the cards */
+  --pad-l: max(var(--edge), calc(max(env(safe-area-inset-left), env(safe-area-inset-right)) + var(--cutout-gap)));
   --pad-r: var(--pad-l);
   /* widget corners: concentric with the screen corners (screen radius minus edge margin) */
-  --screen-radius: 36px;
+  --screen-radius: 26px;
   --card-radius: calc(var(--screen-radius) - var(--edge));
   /* sky: the late-morning stops of a Solar Gradients-style wallpaper; a script can move them through the day */
   --sky-0: #3a57c8; --sky-1: #5575ec; --sky-2: #7491f8; --sky-3: #9eafea; --sky-4: #eed1a6;
