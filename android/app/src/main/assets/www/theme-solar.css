@@ -7,11 +7,11 @@
 @font-face { font-family: "PB Rubik"; src: url("fonts/Rubik-latin-wght.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
 html[data-theme="default"] {
-  /* centre the grid: the camera-side inset would otherwise widen only one margin */
+  /* the camera counts as part of the layout: the cutout side keeps its inset (plus a small gap), the other side stays at the edge margin */
   --edge: 14px;
-  --cutout-gap: 5px; /* breathing room between the camera hole and the cards */
-  --pad-l: max(var(--edge), calc(max(env(safe-area-inset-left), env(safe-area-inset-right)) + var(--cutout-gap)));
-  --pad-r: var(--pad-l);
+  --cutout-gap: 3px; /* breathing room between the camera hole and the cards */
+  --pad-l: max(var(--edge), calc(env(safe-area-inset-left) + var(--cutout-gap)));
+  --pad-r: max(var(--edge), calc(env(safe-area-inset-right) + var(--cutout-gap)));
   /* widget corners: concentric with the screen corners (screen radius minus edge margin) */
   --screen-radius: 26px;
   --card-radius: calc(var(--screen-radius) - var(--edge));
