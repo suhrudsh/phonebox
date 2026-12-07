@@ -55,6 +55,10 @@ jobs:
   ui:
     name: UI tests (theme-aware)
     runs-on: ubuntu-24.04
+    # a newer push on the same branch cancels the older, slow test run; the APK job is never cancelled
+    concurrency:
+      group: solar-ui-${{ github.ref }}
+      cancel-in-progress: true
     env:
       # Upstream tests that assert the stock default theme, which Solar Glass replaces on purpose. Each is matched by
       # (part of) its title; the list is exact, so a renamed test fails again and shows up, and a new failure is new:
