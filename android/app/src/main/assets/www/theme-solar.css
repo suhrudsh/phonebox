@@ -13,7 +13,7 @@ html[data-theme="default"] {
   --pad-l: max(var(--edge), calc(env(safe-area-inset-left) + var(--cutout-gap)));
   --pad-r: max(var(--edge), calc(env(safe-area-inset-right) + var(--cutout-gap)));
   /* widget corners: concentric with the screen corners (screen radius minus edge margin) */
-  --screen-radius: 32px;
+  --screen-radius: 44px;
   --card-radius: calc(var(--screen-radius) - var(--edge));
   /* sky: the late-morning stops of a Solar Gradients-style wallpaper; a script can move them through the day */
   --sky-0: #3a57c8; --sky-1: #5575ec; --sky-2: #7491f8; --sky-3: #9eafea; --sky-4: #eed1a6;
@@ -35,7 +35,7 @@ html[data-theme="default"] .clock { font-family: "PB Rubik", system-ui, sans-ser
 html[data-theme="default"] .clock .colon,
 html[data-theme="default"] .clock .colon.dim { opacity: 1; }
 html[data-theme="default"] .clock .ap { font-family: "PB Rubik", system-ui, sans-serif; font-weight: 700; color: var(--clock); font-size: .24em; grid-column: 4; grid-row: 2; align-self: end; margin: 0 0 .5em .35em; text-transform: uppercase; line-height: 1; }
-html[data-theme="default"] .clock .sec { font-family: "PB Rubik", system-ui, sans-serif; font-weight: 500; color: rgba(255, 255, 255, .5); font-size: .24em; grid-column: 4; grid-row: 1; align-self: start; margin: .5em 0 0 .35em; line-height: 1; }
+html[data-theme="default"] .clock .sec { font-family: "PB Rubik", system-ui, sans-serif; font-weight: 700; color: rgba(255, 255, 255, .5); font-size: .24em; grid-column: 4; grid-row: 1; align-self: start; margin: .5em 0 0 .35em; line-height: 1; }
 /* digits on the left spanning both rows; seconds top-right, am/pm bottom-right */
 html[data-theme="default"] .clock { display: grid; grid-template-columns: auto auto auto auto; grid-template-rows: 1fr 1fr; justify-content: start; }
 html[data-theme="default"] .w-clock.clock-centered > .clock { justify-content: center; }

@@ -130,18 +130,24 @@
         var hh = p.querySelector('.hh'), mm = p.querySelector('.mm');
         if (hh) hh.textContent = '00'; if (mm) mm.textContent = '00';
       });
+      // the date is sized to the digits (hh:mm) only, not the seconds / am-pm column
+      var dg = nat(clock, function (p) {
+        var hh = p.querySelector('.hh'), mm = p.querySelector('.mm');
+        if (hh) hh.textContent = '00'; if (mm) mm.textContent = '00';
+        p.querySelectorAll('.sec, .ap').forEach(function (e) { e.style.display = 'none'; });
+      });
       var showDate = date && date.offsetParent !== null && date.textContent.trim();
       var dr = showDate ? nat(date) : null;
       var dm = showDate ? getComputedStyle(date) : null;
       if (showDate) availH -= parseFloat(dm.marginTop) + parseFloat(dm.marginBottom);
       if (!cr[0] || !cr[1] || availW <= 0 || availH <= 0) continue;
       // clock font c: width cr0*c/100 <= availW; height cr1*c/100 + date height (date font = clock width / dr0) <= availH
-      var perPx = (cr[1] + (dr ? dr[1] / dr[0] * cr[0] : 0)) / 100;
+      var perPx = (cr[1] + (dr ? dr[1] / dr[0] * dg[0] : 0)) / 100;
       var px = Math.floor(Math.min(availW / (cr[0] / 100), availH / perPx) * .98);
       if (px < 20) continue;
       if (clock.dataset.fit !== String(px)) { clock.style.fontSize = px + 'px'; clock.dataset.fit = String(px); }
       if (dr) {
-        var dpx = Math.max(10, Math.floor(cr[0] * px / 100 / dr[0] * 100 * 10) / 10);
+        var dpx = Math.max(10, Math.floor(dg[0] * px / 100 / dr[0] * 100 * 10) / 10);
         if (date.dataset.fit !== String(dpx)) { date.style.fontSize = dpx + 'px'; date.dataset.fit = String(dpx); }
       }
     }

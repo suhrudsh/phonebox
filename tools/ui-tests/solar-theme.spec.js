@@ -29,7 +29,7 @@ test('the page is the blue-to-peach sky and the clock is yellow Rubik', async ({
 test('stat cards are frosted glass with a blur, a light rim and the concentric radius', async ({ page }) => {
   await show(page, [{ id: 'cpu', type: 'stat', x: 0, y: 0, w: 4, h: 3, options: { metric: 'cpu' } }]);
   const card = page.locator('.w-stat');
-  expect(await css(card, 'borderRadius')).toBe('18px');
+  expect(await css(card, 'borderRadius')).toBe('30px');
   expect(await css(card, 'backdropFilter')).toContain('blur(24px)');
   expect(await css(card, 'backgroundImage')).toContain('linear-gradient');
   expect(await css(card, 'boxShadow')).toContain('inset');
