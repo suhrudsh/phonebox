@@ -13,7 +13,7 @@ html[data-theme="default"] {
   --pad-l: max(var(--edge), calc(env(safe-area-inset-left) + var(--cutout-gap)));
   --pad-r: max(var(--edge), calc(env(safe-area-inset-right) + var(--cutout-gap)));
   /* widget corners: concentric with the screen corners (screen radius minus edge margin) */
-  --screen-radius: 26px;
+  --screen-radius: 32px;
   --card-radius: calc(var(--screen-radius) - var(--edge));
   /* sky: the late-morning stops of a Solar Gradients-style wallpaper; a script can move them through the day */
   --sky-0: #3a57c8; --sky-1: #5575ec; --sky-2: #7491f8; --sky-3: #9eafea; --sky-4: #eed1a6;
