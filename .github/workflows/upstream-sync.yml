@@ -105,6 +105,19 @@ jobs:
           java-version: 17
           cache: gradle
 
+      - name: Fixed debug signing key (optional)
+        if: steps.merge.outputs.status == 'merged'
+        env:
+          KS_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/debug.keystore"
+            echo "PHONEBOX_DEBUG_STORE_FILE=$RUNNER_TEMP/debug.keystore" >> "$GITHUB_ENV"
+            echo "PHONEBOX_DEBUG_STORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+            echo "PHONEBOX_DEBUG_KEY_ALIAS=phonebox" >> "$GITHUB_ENV"
+          fi
+
       - name: Build the APK
         if: steps.merge.outputs.status == 'merged'
         working-directory: android

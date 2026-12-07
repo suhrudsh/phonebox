@@ -23,6 +23,17 @@ android {
     }
 
     signingConfigs {
+        // Fork only: sign debug builds with a fixed key (from CI secrets) so each build updates the last in place.
+        // Without PHONEBOX_DEBUG_STORE_FILE the default per-machine debug key is used.
+        val debugStore = signingValue("PHONEBOX_DEBUG_STORE_FILE")
+        if (debugStore != null && file(debugStore).exists()) {
+            getByName("debug") {
+                storeFile = file(debugStore)
+                storePassword = signingValue("PHONEBOX_DEBUG_STORE_PASSWORD")
+                keyAlias = signingValue("PHONEBOX_DEBUG_KEY_ALIAS")
+                keyPassword = signingValue("PHONEBOX_DEBUG_STORE_PASSWORD")
+            }
+        }
         val storeFile = signingValue("PHONEBOX_STORE_FILE")
         if (storeFile != null && file(storeFile).exists()) {
             create("release") {
