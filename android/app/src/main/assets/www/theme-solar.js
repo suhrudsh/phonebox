@@ -146,6 +146,32 @@
       }
     }
   }
+  // desktop-style text: 09:27 AM and MONDAY 07 DEC. The panel rewrites these every second, so fix them as they change.
+  var lang = document.documentElement.lang || navigator.language || 'en';
+  function dateText(d) {
+    var parts = {};
+    try {
+      new Intl.DateTimeFormat(lang, { weekday: 'long', day: '2-digit', month: 'short' }).formatToParts(d).forEach(function (p) { parts[p.type] = p.value; });
+    } catch (e) { return null; }
+    return parts.weekday && parts.day && parts.month ? parts.weekday + ' ' + parts.day + ' ' + parts.month.replace(/\.$/, '') : null;
+  }
+  function tidy(el) {
+    if (!el || !el.classList) return;
+    if (el.classList.contains('hh') && el.closest('.w-clock') && el.textContent.length === 1) el.textContent = '0' + el.textContent;
+    else if (el.classList.contains('date') && el.closest('.w-clock')) {
+      var t = dateText(new Date());
+      if (t && el.textContent !== t) el.textContent = t;
+    }
+  }
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var n = list[i].target;
+      tidy(n.nodeType === 3 ? n.parentNode : n);
+    }
+  }).observe(document.body || document.documentElement, { childList: true, characterData: true, subtree: true });
+  function tidyAll() { document.querySelectorAll('.w-clock .hh, .w-clock .date').forEach(tidy); }
+  tidyAll();
+
   fitClock();
   setInterval(fitClock, 1500);
   window.addEventListener('resize', fitClock);
