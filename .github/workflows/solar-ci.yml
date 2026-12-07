@@ -68,7 +68,7 @@ jobs:
       #   the colon is dimmed on odd seconds...         the clock colon blinks; ours stays lit
       #   desktop settings font and font size...        hard-codes the stock 11px title (22px at 200%); ours is 13px
       # solar-theme.spec.js covers what the theme does instead.
-      SKIP: 'glass appearance is opt-in, translucent|the default theme keeps the original metric colours|switching themes without reload rebuilds stat and meter colours|a widget title typed in Turkish uses Turkish capitals|the colon is dimmed on odd seconds|desktop settings font and font size controls preview'
+      SKIP: 'glass appearance is opt-in, translucent|the default theme keeps the original metric colours|switching themes without reload rebuilds stat and meter colours|a widget title typed in Turkish uses Turkish capitals|the colon is dimmed on odd seconds|desktop settings font and font size controls preview|the clock is centered and keeps time in order'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

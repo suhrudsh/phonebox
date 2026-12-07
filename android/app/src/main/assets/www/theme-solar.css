@@ -38,6 +38,8 @@ html[data-theme="default"] .clock .ap { font-family: "PB Rubik", system-ui, sans
 html[data-theme="default"] .clock .sec { font-family: "PB Rubik", system-ui, sans-serif; font-weight: 500; color: rgba(255, 255, 255, .5); font-size: .24em; grid-column: 4; grid-row: 1; align-self: start; margin: .5em 0 0 .35em; line-height: 1; }
 /* digits on the left spanning both rows; seconds top-right, am/pm bottom-right */
 html[data-theme="default"] .clock { display: grid; grid-template-columns: auto auto auto auto; grid-template-rows: 1fr 1fr; justify-content: start; }
+html[data-theme="default"] .w-clock.clock-centered > .clock { justify-content: center; }
+html[data-theme="default"][dir="rtl"] .w-clock > .clock { justify-content: end; }
 html[data-theme="default"] .clock .hh { grid-column: 1; grid-row: 1 / span 2; }
 html[data-theme="default"] .clock .colon { grid-column: 2; grid-row: 1 / span 2; }
 html[data-theme="default"] .clock .mm { grid-column: 3; grid-row: 1 / span 2; }
