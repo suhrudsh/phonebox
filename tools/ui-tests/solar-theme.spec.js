@@ -26,10 +26,10 @@ test('the page is the blue-to-peach sky and the clock is yellow Rubik', async ({
   expect(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('800 20px "PB Rubik"'); })).toBe(true);
 });
 
-test('stat cards are frosted glass with a blur, a light rim and a 22px radius', async ({ page }) => {
+test('stat cards are frosted glass with a blur, a light rim and the concentric radius', async ({ page }) => {
   await show(page, [{ id: 'cpu', type: 'stat', x: 0, y: 0, w: 4, h: 3, options: { metric: 'cpu' } }]);
   const card = page.locator('.w-stat');
-  expect(await css(card, 'borderRadius')).toBe('22px');
+  expect(await css(card, 'borderRadius')).toBe('12px');
   expect(await css(card, 'backdropFilter')).toContain('blur(24px)');
   expect(await css(card, 'backgroundImage')).toContain('linear-gradient');
   expect(await css(card, 'boxShadow')).toContain('inset');
