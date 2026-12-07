@@ -16,6 +16,7 @@
   // Degrees added to the computed sun altitude. Measured against one Mac in Pune at 17:17 and 17:35: its sky ran about
   // ten minutes ahead of a textbook sun. Set to 0 for the textbook sun.
   var ALT_OFFSET = -2.5;
+  var EASE_NOON = 1.45;
   var STOPS = 11; // samples per frame, evenly from top to bottom
 
   var FRAMES = [
@@ -78,7 +79,14 @@
     // the pair of neighbouring frames whose altitudes surround alt; beyond either end the end frame is used
     for (var i = 0; i < seq.length - 1; i++) {
       var a = ALT[seq[i]], b = ALT[seq[i + 1]];
-      if (alt >= Math.min(a, b) && alt <= Math.max(a, b)) return { from: seq[i], to: seq[i + 1], t: (alt - a) / (b - a) };
+      if (alt >= Math.min(a, b) && alt <= Math.max(a, b)) {
+        var t = (alt - a) / (b - a);
+        // the Mac stays close to the bright-morning frame for most of the morning and reaches the noon frame late: ease the
+        // approach to frame 8 (measured against the Mac at 10:27, sun about 38 degrees up, which still looked like frame 7)
+        if (seq[i + 1] === 8) t = Math.pow(t, EASE_NOON);
+        else if (seq[i] === 8) t = 1 - Math.pow(1 - t, EASE_NOON);
+        return { from: seq[i], to: seq[i + 1], t: t };
+      }
     }
     return alt < ALT[seq[0]] === (ALT[seq[0]] < ALT[seq[1]]) ? { from: seq[0], to: seq[0], t: 0 } : { from: seq[seq.length - 1], to: seq[seq.length - 1], t: 0 };
   }
