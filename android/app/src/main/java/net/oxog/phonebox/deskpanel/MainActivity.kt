@@ -571,6 +571,7 @@ class MainActivity : Activity(), SensorEventListener {
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) = giveKey(view, url)
             override fun onPageFinished(view: WebView, url: String?) {
                 if (storageMove != 0) moveStorageStep(view, url) else giveKey(view, url)
+                giveScreenCorners(view, url)
             }
 
             // The renderer process is gone (crashed or killed for memory): this WebView cannot be used again, and
@@ -1113,6 +1114,22 @@ class MainActivity : Activity(), SensorEventListener {
                 loadPanel()
             }
         }
+    }
+
+    /**
+     * Fork addition: tells the panel how round the screen's corners are (Android 12+), as the CSS variable
+     * --screen-radius-native in CSS pixels, so a theme can make its cards concentric with the display.
+     */
+    private fun giveScreenCorners(view: WebView, url: String?) {
+        if (android.os.Build.VERSION.SDK_INT < 31 || url?.startsWith("$PANEL_ORIGIN/") != true) return
+        val insets = window.decorView.rootWindowInsets ?: return
+        val radius = intArrayOf(
+            android.view.RoundedCorner.POSITION_TOP_LEFT, android.view.RoundedCorner.POSITION_TOP_RIGHT,
+            android.view.RoundedCorner.POSITION_BOTTOM_LEFT, android.view.RoundedCorner.POSITION_BOTTOM_RIGHT,
+        ).maxOf { insets.getRoundedCorner(it)?.radius ?: 0 }
+        if (radius <= 0) return
+        val css = radius / resources.displayMetrics.density
+        view.evaluateJavascript("document.documentElement.style.setProperty('--screen-radius-native','${"%.1f".format(java.util.Locale.US, css)}px')", null)
     }
 
     private fun giveKey(view: WebView, url: String?) {
