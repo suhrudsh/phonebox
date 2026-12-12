@@ -9,7 +9,7 @@
 html[data-theme="default"] {
   /* the camera counts as part of the layout: the cutout side keeps its inset (plus a small gap), the other side stays at the edge margin */
   --edge: 14px;
-  --cutout-gap: 3px; /* breathing room between the camera hole and the cards */
+  --cutout-gap: 12px; /* breathing room between the camera hole and the cards */
   --pad-l: max(var(--edge), calc(env(safe-area-inset-left) + var(--cutout-gap)));
   --pad-r: max(var(--edge), calc(env(safe-area-inset-right) + var(--cutout-gap)));
   /* widget corners: concentric with the screen corners (screen radius minus edge margin) */
