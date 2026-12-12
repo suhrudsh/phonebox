@@ -121,13 +121,12 @@ html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-icon:not(.k-ico
   html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) { width: 40px; height: 40px; display: grid; place-items: center; font-size: calc(24px * var(--widget-font-scale, 1)); color: inherit; background: none; }
   html[data-theme="default"] .w-shortcuts .key .k-icon:not(.k-icon-img) .ico { width: 30px; height: 30px; margin: 0; }
 }
-/* a small shortcuts widget: icons only. The name stays for screen readers but is not drawn. */
-@container (max-height: 130px), (max-width: 260px) {
-  html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) { justify-content: center; padding: 0; }
-  html[data-theme="default"] .w-shortcuts .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; flex: none; }
-  html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) { width: 28px; height: 28px; font-size: calc(20px * var(--widget-font-scale, 1)); }
-  html[data-theme="default"] .w-shortcuts .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) .ico { width: 24px; height: 24px; }
-}
+/* shortcut keys too small for a name (theme-solar.js sets .keys-compact from the key's own size): icons only.
+   The name stays for screen readers but is not drawn. */
+html[data-theme="default"] .w-shortcuts.keys-compact .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) { justify-content: center; padding: 0; }
+html[data-theme="default"] .w-shortcuts.keys-compact .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; flex: none; }
+html[data-theme="default"] .w-shortcuts.keys-compact .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) { width: 28px; height: 28px; font-size: calc(20px * var(--widget-font-scale, 1)); }
+html[data-theme="default"] .w-shortcuts.keys-compact .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) .ico { width: 24px; height: 24px; }
 
 /* a widget set to "shadow: false" also loses its keys' depth, as upstream's glass surface does */
 html[data-theme="default"] .w[data-widget-shadow="false"] .key { box-shadow: none !important; }

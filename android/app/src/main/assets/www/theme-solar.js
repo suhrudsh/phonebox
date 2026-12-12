@@ -250,6 +250,13 @@
         el.setAttribute('data-short', t.replace(/\d{4}\s*[\u5e74\ub144.\/-]?\s*/, '').trim() || t);
       }
     });
+    // shortcut keys too small for a name under the icon: icons only (theme-solar.css). Judged by the key, not the widget.
+    document.querySelectorAll('.w-shortcuts').forEach(function (w) {
+      var k = w.querySelector('.key:not(.k-cover)');
+      if (!k) return;
+      var r = k.getBoundingClientRect();
+      w.classList.toggle('keys-compact', r.height > 0 && (r.height < 72 || r.width < 84));
+    });
     document.querySelectorAll('.w-shortcuts .k-icon:not([data-lu]), .w-button .k-icon:not([data-lu])').forEach(function (el) {
       var raw = el.children.length ? '' : el.textContent.replace(/\uFE0F/g, '').trim(), low = raw.toLowerCase();
       var t = EMOJI_EXTRA[raw] || NAME_ICON[low] || (BRANDS.indexOf(low) >= 0 ? low : ''); // an emoji with no line icon, or a typed name
@@ -267,6 +274,7 @@
   fitClock();
   setInterval(fitClock, 1500);
   window.addEventListener('resize', fitClock);
+  window.addEventListener('resize', function () { if (!iconPending) { iconPending = true; requestAnimationFrame(iconify); } });
 
   update();
   setInterval(update, 60000);
