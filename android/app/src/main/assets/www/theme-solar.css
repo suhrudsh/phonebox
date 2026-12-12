@@ -96,25 +96,36 @@ html[data-theme="default"] .w.w-spectrum { padding: 10px 14px; }
 /* a small card with three rows needs the vertical room */
 html[data-theme="default"] .w.w-batteries { padding: 10px 16px; }
 
-/* shortcut keys: frosted tiles with the app colour as a round icon chip (like Control Center). Plain keys only: covers,
-   sized keys (k-isz-*) and keys with a picture icon keep upstream's layout. The layout rules sit in container queries
-   (Chromium 105+); an older WebView drops them and keeps the stock keys, plus the tile surface below. */
+/* shortcut keys: plain white tiles, one-colour icons, no border; the accent only when a key is pressed or switched on
+   (like the radial wheel). Plain keys only: covers, sized keys (k-isz-*) and keys with a picture icon keep upstream's
+   layout. The layout rules sit in container queries (Chromium 105+); an older WebView drops them and keeps the stock
+   keys, plus the tile surface below. */
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover) {
-  background: linear-gradient(160deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .1));
-  border: 1px solid rgba(255, 255, 255, .3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
-  border-radius: 16px;
+  background: #fff; border: 0; box-shadow: none; border-radius: 16px; color: #1c1c1e;
+  transition: background-color .15s, transform .1s;
 }
-html[data-theme="default"] .w-shortcuts .key .k-label { color: #fff; font-weight: 500; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active,
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on { background: #4772fa; filter: none; }
+html[data-theme="default"] .w-shortcuts .key .k-label { color: #1c1c1e; font-weight: 500; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-label,
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-label,
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-icon,
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-icon { color: #fff; }
+/* no status ring or dot on a key: the blue fill already says "on"; emoji without a line icon go grey */
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).ok::after { box-shadow: none; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).toggle::before { display: none; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover) .k-icon:not(.k-icon-img) { filter: grayscale(1) contrast(1.15); }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-icon:not(.k-icon-img),
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-icon:not(.k-icon-img) { filter: grayscale(1) brightness(1.7); }
 @container (max-height: 200px) {
   html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 0 12px; }
   html[data-theme="default"] .w-shortcuts .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-label { flex: 1; min-width: 0; text-align: left; font-size: calc(13px * var(--widget-font-scale, 1)); max-width: none; }
-  html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: calc(12px * var(--widget-font-scale, 1)); color: #fff; background: var(--k); background-image: linear-gradient(rgba(0, 0, 0, .14), rgba(0, 0, 0, .14)); }
-  html[data-theme="default"] .w-shortcuts .key .k-icon:not(.k-icon-img) .ico { width: 13px; height: 13px; margin: 0; }
+  html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) { flex: none; width: 22px; height: 22px; display: grid; place-items: center; font-size: calc(14px * var(--widget-font-scale, 1)); color: inherit; background: none; }
+  html[data-theme="default"] .w-shortcuts .key .k-icon:not(.k-icon-img) .ico { width: 18px; height: 18px; margin: 0; }
 }
 @container (min-height: 201px) {
-  html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: calc(18px * var(--widget-font-scale, 1)); color: #fff; background: var(--k); background-image: linear-gradient(rgba(0, 0, 0, .14), rgba(0, 0, 0, .14)); }
-  html[data-theme="default"] .w-shortcuts .key .k-icon:not(.k-icon-img) .ico { width: 18px; height: 18px; margin: 0; }
+  html[data-theme="default"] .w-shortcuts .key:not(.k-cover):not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon:not(.k-icon-img) { width: 40px; height: 40px; display: grid; place-items: center; font-size: calc(24px * var(--widget-font-scale, 1)); color: inherit; background: none; }
+  html[data-theme="default"] .w-shortcuts .key .k-icon:not(.k-icon-img) .ico { width: 30px; height: 30px; margin: 0; }
 }
 
 /* a widget set to "shadow: false" also loses its keys' depth, as upstream's glass surface does */

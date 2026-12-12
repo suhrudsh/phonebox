@@ -54,18 +54,16 @@ test('widgets upstream draws without a card stay without one', async ({ page }) 
   expect(await css(card, 'boxShadow')).toBe('none');
 });
 
-test('shortcut keys are translucent tiles with a round coloured icon chip', async ({ page }) => {
-  const shortcuts = [{ id: 'k', label: 'Mute', icon: '🎚️', color: '#6b7280', cmd: 'builtin:keys' }];
+test('shortcut keys are plain white tiles with no border, and blue only when switched on', async ({ page }) => {
+  const shortcuts = [{ id: 'k', label: 'Mute', icon: '🎚️', color: '#ef4444', toggle: true, cmd: 'builtin:keys' }];
   await show(page, [{ id: 'sc', type: 'shortcuts', x: 0, y: 0, w: 6, h: 3, options: { ids: ['k'], columns: 2 } }], shortcuts);
   const key = page.locator('.w-shortcuts .key').first();
   await expect(key).toBeVisible();
   expect(await css(key, 'borderRadius')).toBe('16px');
-  expect(await css(key, 'backgroundImage')).toContain('rgba(255, 255, 255');
-  expect(await css(key, 'boxShadow')).toContain('inset');
-  const chip = key.locator('.k-icon');
-  expect(await css(chip, 'borderRadius')).toBe('50%');
-  const box = await chip.boundingBox();
-  expect(Math.abs(box.width - box.height)).toBeLessThan(1); // round, not squashed
+  expect(await css(key, 'backgroundColor')).toBe('rgb(255, 255, 255)');
+  expect(await css(key, 'borderTopWidth')).toBe('0px');
+  await key.evaluate((e) => e.classList.add('on'));
+  await expect.poll(() => css(key, 'backgroundColor')).toBe('rgb(71, 114, 250)');
 });
 
 test('the theme follows the font-size setting', async ({ page }) => {
