@@ -62,7 +62,7 @@ test('shortcut keys are glass tiles with no border, and blue only when switched 
   expect(await css(key, 'color')).toBe('rgb(255, 255, 255)');
   expect(await css(key, 'borderTopWidth')).toBe('0px');
   await key.evaluate((e) => e.classList.add('on'));
-  await expect.poll(() => css(key, 'backgroundColor')).toBe('rgb(71, 114, 250)');
+  await expect.poll(() => key.evaluate((e) => { const c = getComputedStyle(e, '::after'); return c.backgroundColor + ' ' + c.opacity; })).toBe('rgb(71, 114, 250) 1');
 });
 
 test('an emoji the panel has no line icon for is drawn as a Lucide icon; other text stays', async ({ page }) => {

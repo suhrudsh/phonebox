@@ -113,10 +113,21 @@ html[data-theme="default"] .w.w-batteries { padding: 10px 16px; }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover) {
   background: linear-gradient(160deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .1)); border: 0;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(255, 255, 255, .08); color: #fff;
-  transition: background-color .15s, transform .1s;
+  /* only transform and opacity animate (both run on the compositor, so a press stays smooth on a busy WebView): a gradient
+     cannot be transitioned to a flat colour, so the blue is a layer (::after) that fades in over the glass */
+  transition: transform .22s cubic-bezier(.2, .9, .3, 1), opacity .2s; will-change: transform; filter: none; overflow: hidden;
 }
-html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active,
-html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on { background: #4772fa; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); filter: none; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover)::after {
+  background: #4772fa; border-radius: inherit; opacity: 0; box-shadow: none; transition: opacity .2s ease-out;
+}
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover) > * { position: relative; z-index: 1; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active { transform: scale(.95); transition-duration: .08s, .2s; filter: none; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active::after,
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on::after { opacity: 1; transition-duration: .1s; }
+/* a failed command still shows its red ring */
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).err::after { background: transparent; opacity: 1; box-shadow: inset 0 0 0 2px var(--err); }
+/* a running command dims the key only slightly, so it does not flash */
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).busy { opacity: .85; }
 html[data-theme="default"] .w-shortcuts .key .k-label { color: #fff; font-weight: 500; }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-label,
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-label,
@@ -126,7 +137,6 @@ html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-icon { color: #
 html[data-theme="default"] .k-icon.lu-wait { visibility: hidden; }
 
 /* no status ring or dot on a key: the blue fill already says "on"; emoji without a line icon go grey */
-html[data-theme="default"] .w-shortcuts .key:not(.k-cover).ok::after { box-shadow: none; }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover).toggle::before { display: none; }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover) .k-icon:not(.k-icon-img) { filter: grayscale(1) contrast(1.15); }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-icon:not(.k-icon-img),
