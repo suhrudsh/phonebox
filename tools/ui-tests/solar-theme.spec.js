@@ -45,21 +45,21 @@ test('the checklist is a white card with dark text', async ({ page }) => {
   expect(await css(card.locator('.w-title'), 'textTransform')).toBe('none');
 });
 
-test('widgets upstream draws without a card stay without one', async ({ page }) => {
+test('quotas, processes and shortcuts sit in the same glass box as every other widget', async ({ page }) => {
   await show(page, [{ id: 'procs', type: 'processes', x: 0, y: 0, w: 6, h: 6, options: {} }]);
   const card = page.locator('.w-processes');
-  expect(await css(card, 'backgroundColor')).toBe('rgba(0, 0, 0, 0)');
-  expect(await css(card, 'borderTopWidth')).toBe('0px');
-  expect(await css(card, 'boxShadow')).toBe('none');
+  expect(await css(card, 'backdropFilter')).toContain('blur(24px)');
+  expect(await css(card, 'borderTopWidth')).toBe('1px');
+  expect(await css(card, 'boxShadow')).toContain('inset');
 });
 
-test('shortcut keys are plain white tiles with no border, and blue only when switched on', async ({ page }) => {
+test('shortcut keys are glass tiles with no border, and blue only when switched on', async ({ page }) => {
   const shortcuts = [{ id: 'k', label: 'Mute', icon: '🎚️', color: '#ef4444', toggle: true, cmd: 'builtin:keys' }];
   await show(page, [{ id: 'sc', type: 'shortcuts', x: 0, y: 0, w: 6, h: 3, options: { ids: ['k'], columns: 2 } }], shortcuts);
   const key = page.locator('.w-shortcuts .key').first();
   await expect(key).toBeVisible();
-  expect(await css(key, 'borderRadius')).toBe('16px');
-  expect(await css(key, 'backgroundColor')).toBe('rgb(255, 255, 255)');
+  expect(await css(key, 'backgroundImage')).toContain('linear-gradient');
+  expect(await css(key, 'color')).toBe('rgb(255, 255, 255)');
   expect(await css(key, 'borderTopWidth')).toBe('0px');
   await key.evaluate((e) => e.classList.add('on'));
   await expect.poll(() => css(key, 'backgroundColor')).toBe('rgb(71, 114, 250)');

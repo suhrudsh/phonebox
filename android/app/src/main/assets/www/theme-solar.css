@@ -46,7 +46,10 @@ html[data-theme="default"] .clock .mm { grid-column: 3; grid-row: 1 / span 2; }
 html[data-theme="default"] .date { font-family: "PB Rubik", system-ui, sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--date, rgba(255,255,255,.92)); }
 
 /* cards: frosted glass by default, because the panel's existing text is white */
-html[data-theme="default"] .w.card {
+html[data-theme="default"] .w.card,
+html[data-theme="default"] .w.w-quotas,
+html[data-theme="default"] .w.w-processes,
+html[data-theme="default"] .w.w-shortcuts {
   background: linear-gradient(160deg, var(--glass-a, rgba(110, 140, 255, .34)), var(--glass-b, rgba(130, 150, 235, .14)));
   -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, .32);
@@ -81,32 +84,34 @@ html[data-theme="default"] .w.w-nextup .w-title { color: #4772fa; font-size: cal
 html[data-theme="default"] .w.w-checklist .w-sub { color: rgba(71, 114, 250, .5); }
 html[data-theme="default"] .w.w-checklist .cl-i { background: transparent; }
 
-/* widgets upstream draws without a card (.w-quotas, .w-processes, .w-shortcuts, bare html) stay without one */
-html[data-theme="default"] .w.w-quotas,
-html[data-theme="default"] .w.w-processes,
-html[data-theme="default"] .w.w-shortcuts,
+/* bare html widgets stay without a card; quotas, processes and shortcuts get the glass box like every other widget,
+   and what sits inside it is rounded concentrically (card radius minus its padding) */
 html[data-theme="default"] .w.w-html.bare-html,
 html[data-theme="default"] .w.w-hadash.bare-html {
   background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0;
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
+html[data-theme="default"] .w-quotas .q-card,
+html[data-theme="default"] .w-processes .proc,
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover) { border-radius: max(10px, calc(var(--card-radius, 22px) - 14px)); }
 /* upstream: stack items fill the card edge to edge; and a 2x1 spectrum has no height to spare for the card padding */
 html[data-theme="default"] .w.w-stack { padding: 0; }
 html[data-theme="default"] .w.w-spectrum { padding: 10px 14px; }
 /* a small card with three rows needs the vertical room */
 html[data-theme="default"] .w.w-batteries { padding: 10px 16px; }
 
-/* shortcut keys: plain white tiles, one-colour icons, no border; the accent only when a key is pressed or switched on
-   (like the radial wheel). Plain keys only: covers, sized keys (k-isz-*) and keys with a picture icon keep upstream's
+/* shortcut keys: liquid-glass tiles (a light fill and a top rim, no border, no blur of their own inside the glass card),
+   one-colour white icons; the accent only when a key is pressed or switched on (like the radial wheel). Plain keys only: covers, sized keys (k-isz-*) and keys with a picture icon keep upstream's
    layout. The layout rules sit in container queries (Chromium 105+); an older WebView drops them and keeps the stock
    keys, plus the tile surface below. */
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover) {
-  background: #fff; border: 0; box-shadow: none; border-radius: 16px; color: #1c1c1e;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .1)); border: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(255, 255, 255, .08); color: #fff;
   transition: background-color .15s, transform .1s;
 }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active,
-html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on { background: #4772fa; color: #fff; filter: none; }
-html[data-theme="default"] .w-shortcuts .key .k-label { color: #1c1c1e; font-weight: 500; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on { background: #4772fa; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); filter: none; }
+html[data-theme="default"] .w-shortcuts .key .k-label { color: #fff; font-weight: 500; }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-label,
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-label,
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-icon,
@@ -178,3 +183,16 @@ html[data-theme="default"] .w-calendar .cal { font-size: clamp(8px, min(6cqh, 5.
   html[data-theme="default"] .w-calendar .cal-nav { width: 24px; height: 20px; margin: -4px 0; font-size: 18px; }
   html[data-theme="default"] .w-calendar .cal { gap: 0; }
 }
+
+/* the page-switch countdown and its "waiting" chip: the same glass as the page dots and the page name */
+html[data-theme="default"] #navCard, html[data-theme="default"] #navChip {
+  background: rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, .32); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 8px 24px rgba(20, 40, 120, .25);
+}
+html[data-theme="default"] #navCard { border-radius: 28px; }
+html[data-theme="default"] .nv-ring circle { stroke: rgba(255, 255, 255, .28); }
+html[data-theme="default"] .nv-ring #nvRing { stroke: #fff; }
+html[data-theme="default"] .nv-text span, html[data-theme="default"] .nv-text small, html[data-theme="default"] #navChip small, html[data-theme="default"] #ncX { color: rgba(255, 255, 255, .78); }
+html[data-theme="default"] .nv-btn { background: rgba(255, 255, 255, .22); color: #fff; }
+html[data-theme="default"] .nv-btn.go { background: #4772fa; color: #fff; }
