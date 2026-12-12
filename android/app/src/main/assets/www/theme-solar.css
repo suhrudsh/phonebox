@@ -147,3 +147,28 @@ html[data-theme="default"] body:not(.controls-top) #ptitle { top: 14px; }
 html[data-theme="default"] #ptitle { color: #fff; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgba(255, 255, 255, .28); }
 /* equal margins on all four sides (the dots no longer sit under the cards); a docked page bar keeps upstream's spacing */
 html[data-theme="default"] body:not(.pagebar-docked) .page { padding-top: var(--edge); padding-bottom: var(--edge); }
+
+/* calendar: the title row and the day grid follow the card's width, not only its height.
+   Upstream's arrows are 2.4em wide at 1.5em type, which leaves a narrow card no room for the month name. */
+html[data-theme="default"] .w-calendar .w-title { gap: 0; }
+html[data-theme="default"] .w-calendar .cal-month { flex: 1 1 auto; min-width: 0; text-align: center; font-size: clamp(11px, 7.5cqw, 16px); }
+html[data-theme="default"] .w-calendar .cal-nav { width: 28px; height: 28px; margin: -6px 0; font-size: 22px; color: #4772fa; }
+html[data-theme="default"] .w-calendar .cal-d.today { background: #4772fa; color: #fff; width: 1.9em; height: 1.9em; justify-self: center; align-self: center; border-radius: 50%; }
+html[data-theme="default"] .w-calendar .cal { font-size: clamp(8px, min(6cqh, 5.4cqw), 15px); }
+@container (max-width: 230px) {
+  html[data-theme="default"] .w-calendar .w-sub { display: none; }
+}
+/* narrower than about two columns: arrows on one row, the whole month name on its own row below */
+@container (max-width: 150px) {
+  html[data-theme="default"] .w-calendar .w-title { flex-wrap: wrap; row-gap: 0; }
+  html[data-theme="default"] .w-calendar .cal-nav:first-child { order: 1; margin-right: auto; }
+  html[data-theme="default"] .w-calendar .cal-nav:nth-child(3) { order: 2; }
+  html[data-theme="default"] .w-calendar .cal-month { order: 3; flex: 1 0 100%; margin-top: -4px; font-size: 9px; letter-spacing: -.01em; }
+}
+/* a short card: tighter padding and title so all the week rows fit */
+@container (max-height: 130px) {
+  html[data-theme="default"] .w.w-calendar { padding: 7px 12px; }
+  html[data-theme="default"] .w-calendar .cal-month { font-size: clamp(11px, 7.5cqw, 13px); }
+  html[data-theme="default"] .w-calendar .cal-nav { width: 24px; height: 20px; margin: -4px 0; font-size: 18px; }
+  html[data-theme="default"] .w-calendar .cal { gap: 0; }
+}
