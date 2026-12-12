@@ -105,12 +105,15 @@ html[data-theme="default"] .w-shortcuts .key:not(.k-cover) {
   transition: background-color .15s, transform .1s;
 }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active,
-html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on { background: #4772fa; filter: none; }
+html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on { background: #4772fa; color: #fff; filter: none; }
 html[data-theme="default"] .w-shortcuts .key .k-label { color: #1c1c1e; font-weight: 500; }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-label,
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-label,
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover):active .k-icon,
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover).on .k-icon { color: #fff; }
+/* an icon name is hidden until its drawing arrives (or the text is kept) */
+html[data-theme="default"] .k-icon.lu-wait { visibility: hidden; }
+
 /* no status ring or dot on a key: the blue fill already says "on"; emoji without a line icon go grey */
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover).ok::after { box-shadow: none; }
 html[data-theme="default"] .w-shortcuts .key:not(.k-cover).toggle::before { display: none; }

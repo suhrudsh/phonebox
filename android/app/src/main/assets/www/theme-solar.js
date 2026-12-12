@@ -213,6 +213,45 @@
   }
   watchDots();
 
+  // A shortcut key whose icon is a Lucide icon name ("camera", "volume-x", ...) is drawn from that icon set instead of as text.
+  // The set (about 500 KB) loads only when such a key shows up.
+  var EMOJI_EXTRA = {"📸":"camera","✉":"mail","📩":"mail","🔍":"search","🔎":"search","🔑":"key-round","🗝":"key-round","📌":"pin","📍":"map-pin","🗺":"map","✏":"pencil","✍":"pen-line","📋":"clipboard","📎":"paperclip","🔗":"link","🧲":"magnet","🔆":"sun","🔅":"sun-dim","🌈":"rainbow","🌟":"sparkles","✨":"sparkles","💤":"moon","🕹":"joystick","🎤":"mic","🎼":"music-4","🥁":"drum","🎸":"guitar","📚":"library","📖":"book-open","🔖":"bookmark","🏷":"tag","💰":"wallet","💳":"credit-card","🛒":"shopping-cart","🛍":"shopping-bag","🎁":"gift","🎉":"party-popper","🎈":"balloon","🧯":"fire-extinguisher","🔨":"hammer","⚓":"anchor","✈":"plane","🚲":"bike","🚌":"bus","🚆":"train-front","⏰":"alarm-clock","⏹":"square","⏺":"circle","⏏":"eject","🔁":"repeat","🔂":"repeat-1","🔃":"refresh-cw","🔄":"refresh-cw","⬇":"arrow-down","⬅":"arrow-left","➡":"arrow-right","↩":"undo-2","❤":"heart","💙":"heart","👍":"thumbs-up","👎":"thumbs-down","😴":"bed","🔭":"telescope","🔬":"microscope","💊":"pill","🩺":"stethoscope","🏥":"hospital","🧳":"briefcase","🏁":"flag","🚩":"flag","🔦":"flashlight","🕯":"flame","🪑":"armchair","🚽":"toilet","🧼":"soap-dispenser-droplet","🧴":"spray-can","🍔":"hamburger","🍕":"pizza","🍎":"apple","🍺":"beer","🍷":"wine","🥤":"cup-soda","🍿":"popcorn","🎂":"cake","🧊":"snowflake","♨":"waves","🌊":"waves","⛰":"mountain","🌲":"tree-pine","🌳":"tree-deciduous","🌸":"flower","🐶":"dog","🐱":"cat","🐟":"fish","🦋":"bug","🐝":"bug","🔐":"lock-keyhole","🔏":"lock-keyhole","👤":"user","👥":"users","🏢":"building-2","🏦":"landmark","🏫":"school","🛡":"shield","🔰":"shield-check","⚔":"swords","🔧":"wrench","⚖":"scale","💼":"briefcase","📤":"upload","📥":"download","⬆":"arrow-up","⏪":"rewind","⏫":"chevrons-up","⏬":"chevrons-down","🔼":"chevron-up","🔽":"chevron-down","◀":"chevron-left","▶":"play","⏯":"play","⏸":"pause","🔙":"arrow-left","🔛":"power","⏻":"power","⭕":"circle","🟢":"circle","🔵":"circle","🟡":"circle","🚫":"ban","⛔":"octagon-x","☑":"square-check","✔":"check","✖":"x","➖":"minus","❓":"circle-help","❗":"circle-alert","ℹ":"info","📲":"smartphone","☎":"phone","📠":"printer","🌐":"globe","🛰":"satellite","🚦":"traffic-cone","🧰":"toolbox","🪛":"screwdriver","🔩":"cog","🧱":"brick-wall","🪵":"trees","🏞":"image","🎥":"video","📼":"tv","🎞":"film","📀":"disc","💿":"disc","🔈":"volume","🔊":"volume-2"};
+  var iconsState = 0, iconQueue = [];
+  function drawIcon(el) {
+    var name = el.getAttribute('data-lu'), body = window.__solarIcons && window.__solarIcons[name];
+    el.classList.remove('lu-wait');
+    if (!body) return; // not an icon name after all: the text stays as typed
+    el.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+  function loadIcons(then) {
+    if (iconsState === 2) { then(); return; }
+    iconQueue.push(then);
+    if (iconsState === 1) return;
+    iconsState = 1;
+    var s = document.createElement('script');
+    s.src = 'theme-solar-icons.js';
+    s.onload = s.onerror = function () { iconsState = 2; iconQueue.splice(0).forEach(function (f) { f(); }); };
+    document.head.appendChild(s);
+  }
+  var iconPending = false;
+  function iconify() {
+    iconPending = false;
+    document.querySelectorAll('.w-shortcuts .k-icon:not([data-lu]), .w-button .k-icon:not([data-lu])').forEach(function (el) {
+      var t = el.children.length ? '' : el.textContent.trim().toLowerCase();
+      if (!/^[a-z][a-z0-9-]+$/.test(t)) {
+        t = el.children.length ? '' : EMOJI_EXTRA[el.textContent.replace(/\uFE0F/g, '').trim()] || ''; // an emoji the panel has no line icon for
+        if (!t) return;
+      }
+      el.setAttribute('data-lu', t);
+      el.classList.add('lu-wait');
+      loadIcons(function () { drawIcon(el); });
+    });
+  }
+  new MutationObserver(function () {
+    if (!iconPending) { iconPending = true; requestAnimationFrame(iconify); }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  iconify();
+
   fitClock();
   setInterval(fitClock, 1500);
   window.addEventListener('resize', fitClock);

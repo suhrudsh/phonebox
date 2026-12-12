@@ -66,6 +66,20 @@ test('shortcut keys are plain white tiles with no border, and blue only when swi
   await expect.poll(() => css(key, 'backgroundColor')).toBe('rgb(71, 114, 250)');
 });
 
+test('a key whose icon is a Lucide name is drawn as that icon; other text stays', async ({ page }) => {
+  const shortcuts = [
+    { id: 'a', label: 'Shot', icon: 'camera', color: '#6b7280', cmd: 'builtin:keys' },
+    { id: 'b', label: 'Odd', icon: 'zzznotanicon', color: '#6b7280', cmd: 'builtin:keys' },
+    { id: 'c', label: 'Pic', icon: '📸', color: '#6b7280', cmd: 'builtin:keys' },
+  ];
+  await show(page, [{ id: 'sc', type: 'shortcuts', x: 0, y: 0, w: 6, h: 3, options: { ids: ['a', 'b', 'c'], columns: 3 } }], shortcuts);
+  await expect(page.locator('.w-shortcuts .key').first().locator('svg.ico[viewBox="0 0 24 24"]')).toBeVisible();
+  await expect(page.locator('.w-shortcuts .key').nth(2).locator('svg.ico[data-icon], svg.ico')).toBeVisible(); // 📸 becomes a line icon
+  const odd = page.locator('.w-shortcuts .key').nth(1).locator('.k-icon');
+  await expect(odd).toHaveText('zzznotanicon');
+  await expect(odd).toBeVisible();
+});
+
 test('the theme follows the font-size setting', async ({ page }) => {
   await show(page, [{ id: 'cl', type: 'checklist', x: 0, y: 0, w: 6, h: 6, options: { title: 'Inbox', items: ['Milk'], daily: false } }]);
   const base = parseFloat(await css(page.locator('.w-checklist .w-title'), 'fontSize'));
