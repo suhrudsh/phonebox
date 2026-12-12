@@ -242,6 +242,14 @@
   var iconPending = false;
   function iconify() {
     iconPending = false;
+    // calendar title without the year, for a card too narrow for the whole name (shown by theme-solar.css)
+    document.querySelectorAll('.cal-month').forEach(function (el) {
+      var t = el.textContent;
+      if (el.getAttribute('data-full') !== t) {
+        el.setAttribute('data-full', t);
+        el.setAttribute('data-short', t.replace(/\d{4}\s*[\u5e74\ub144.\/-]?\s*/, '').trim() || t);
+      }
+    });
     document.querySelectorAll('.w-shortcuts .k-icon:not([data-lu]), .w-button .k-icon:not([data-lu])').forEach(function (el) {
       var raw = el.children.length ? '' : el.textContent.replace(/\uFE0F/g, '').trim(), low = raw.toLowerCase();
       var t = EMOJI_EXTRA[raw] || NAME_ICON[low] || (BRANDS.indexOf(low) >= 0 ? low : ''); // an emoji with no line icon, or a typed name

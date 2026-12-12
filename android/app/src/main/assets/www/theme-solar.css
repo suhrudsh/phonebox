@@ -148,27 +148,27 @@ html[data-theme="default"] #ptitle { color: #fff; background: rgba(255, 255, 255
 /* equal margins on all four sides (the dots no longer sit under the cards); a docked page bar keeps upstream's spacing */
 html[data-theme="default"] body:not(.pagebar-docked) .page { padding-top: var(--edge); padding-bottom: var(--edge); }
 
-/* calendar: the title row and the day grid follow the card's width, not only its height.
-   Upstream's arrows are 2.4em wide at 1.5em type, which leaves a narrow card no room for the month name. */
-html[data-theme="default"] .w-calendar .w-title { gap: 0; }
-html[data-theme="default"] .w-calendar .cal-month { flex: 1 1 auto; min-width: 0; text-align: center; font-size: clamp(11px, 7.5cqw, 16px); }
+/* calendar: the title row and the day grid follow the card's width, not only its height. The month name sits exactly
+   between the two arrows (a 1fr column between two equal ones); upstream's arrows are 2.4em wide at 1.5em type, which
+   left a narrow card no room for it. The week number is dropped: there is no room for it beside a centred name. */
+html[data-theme="default"] .w-calendar .w-title { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; align-items: center; gap: 0; }
+html[data-theme="default"] .w-calendar .w-sub { display: none; }
+html[data-theme="default"] .w-calendar .cal-month { text-align: center; font-size: clamp(11px, 7.5cqw, 16px); white-space: nowrap; }
 html[data-theme="default"] .w-calendar .cal-nav { width: 28px; height: 28px; margin: -6px 0; font-size: 22px; color: #4772fa; }
 html[data-theme="default"] .w-calendar .cal-d.today { background: #4772fa; color: #fff; width: 1.9em; height: 1.9em; justify-self: center; align-self: center; border-radius: 50%; }
 html[data-theme="default"] .w-calendar .cal { font-size: clamp(8px, min(6cqh, 5.4cqw), 15px); }
-@container (max-width: 230px) {
-  html[data-theme="default"] .w-calendar .w-sub { display: none; }
-}
-/* narrower than about two columns: arrows on one row, the whole month name on its own row below */
+/* about two columns wide: slimmer arrows, a smaller name */
 @container (max-width: 150px) {
-  html[data-theme="default"] .w-calendar .w-title { flex-wrap: wrap; row-gap: 0; }
-  html[data-theme="default"] .w-calendar .cal-nav:first-child { order: 1; margin-right: auto; }
-  html[data-theme="default"] .w-calendar .cal-nav:nth-child(3) { order: 2; }
-  html[data-theme="default"] .w-calendar .cal-month { order: 3; flex: 1 0 100%; margin-top: -4px; font-size: 9px; letter-spacing: -.01em; }
+  html[data-theme="default"] .w-calendar .w-title { grid-template-columns: 16px minmax(0, 1fr) 16px; }
+  html[data-theme="default"] .w-calendar .cal-nav { width: 16px; font-size: 16px; }
+  html[data-theme="default"] .w-calendar .cal-month { font-size: 0; }
+  html[data-theme="default"] .w-calendar .cal-month::after { content: attr(data-short); font-size: 10px; }
 }
 /* a short card: tighter padding and title so all the week rows fit */
 @container (max-height: 130px) {
   html[data-theme="default"] .w.w-calendar { padding: 7px 12px; }
   html[data-theme="default"] .w-calendar .cal-month { font-size: clamp(11px, 7.5cqw, 13px); }
+  html[data-theme="default"] .w-calendar .w-title { grid-template-columns: 24px minmax(0, 1fr) 24px; }
   html[data-theme="default"] .w-calendar .cal-nav { width: 24px; height: 20px; margin: -4px 0; font-size: 18px; }
   html[data-theme="default"] .w-calendar .cal { gap: 0; }
 }
