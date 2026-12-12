@@ -7,6 +7,14 @@
 @font-face { font-family: "PB Rubik"; src: url("fonts/Rubik-latin-wght.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
 html[data-theme="default"] {
+  /* the camera counts as part of the layout: the cutout side keeps its inset (plus a small gap), the other side stays at the edge margin */
+  --edge: 14px;
+  --cutout-gap: 3px; /* breathing room between the camera hole and the cards */
+  --pad-l: max(var(--edge), calc(env(safe-area-inset-left) + var(--cutout-gap)));
+  --pad-r: max(var(--edge), calc(env(safe-area-inset-right) + var(--cutout-gap)));
+  /* widget corners: concentric with the screen corners (screen radius minus edge margin) */
+  --screen-radius: var(--screen-radius-native, 44px);
+  --card-radius: calc(var(--screen-radius) - var(--edge));
   /* sky: the late-morning stops of a Solar Gradients-style wallpaper; a script can move them through the day */
   --sky-0: #3a57c8; --sky-1: #5575ec; --sky-2: #7491f8; --sky-3: #9eafea; --sky-4: #eed1a6;
   --bg: #5575ec;
@@ -42,6 +50,7 @@ html[data-theme="default"] .w.card {
   background: linear-gradient(160deg, var(--glass-a, rgba(110, 140, 255, .34)), var(--glass-b, rgba(130, 150, 235, .14)));
   -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: var(--card-radius, 22px); padding: 14px 16px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(255, 255, 255, .1), 0 8px 24px rgba(20, 40, 120, .2);
 }
 html[data-theme="default"] .w-title { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: calc(13px * var(--widget-font-scale, 1)); color: var(--muted); }
@@ -142,6 +151,8 @@ html[data-theme="default"] body:not(.controls-top):not(.pagebar-docked) #dots:no
 /* the page name shown while swiping: the same frosted glass as the dots, a little further from the edge */
 html[data-theme="default"] body:not(.controls-top) #ptitle { top: 14px; }
 html[data-theme="default"] #ptitle { color: #fff; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgba(255, 255, 255, .28); }
+/* equal margins on all four sides (the dots no longer sit under the cards); a docked page bar keeps upstream's spacing */
+html[data-theme="default"] body:not(.pagebar-docked) .page { padding-top: var(--edge); padding-bottom: var(--edge); }
 
 /* calendar: the title row and the day grid follow the card's width, not only its height. The month name sits exactly
    between the two arrows (a 1fr column between two equal ones); upstream's arrows are 2.4em wide at 1.5em type, which
