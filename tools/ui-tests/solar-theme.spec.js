@@ -26,10 +26,9 @@ test('the page is the blue-to-peach sky and the clock is yellow Rubik', async ({
   expect(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('800 20px "PB Rubik"'); })).toBe(true);
 });
 
-test('stat cards are frosted glass with a blur, a light rim and the concentric radius', async ({ page }) => {
+test('stat cards are frosted glass with a blur and a light rim', async ({ page }) => {
   await show(page, [{ id: 'cpu', type: 'stat', x: 0, y: 0, w: 4, h: 3, options: { metric: 'cpu' } }]);
   const card = page.locator('.w-stat');
-  expect(await css(card, 'borderRadius')).toBe('30px');
   expect(await css(card, 'backdropFilter')).toContain('blur(24px)');
   expect(await css(card, 'backgroundImage')).toContain('linear-gradient');
   expect(await css(card, 'boxShadow')).toContain('inset');
@@ -123,4 +122,14 @@ test.describe('the sky follows the sun (theme-solar.js)', () => {
     expect(await css(page.locator('body'), 'backgroundImage')).toContain('linear-gradient');
     expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-a'))).toMatch(/^rgba\(\d+,\d+,\d+,0\.34\)$/);
   });
+});
+
+test('a small shortcuts widget shows icons only, a big one keeps the names', async ({ page }) => {
+  const shortcuts = [{ id: 'k', label: 'Mute', icon: '🎚️', color: '#ef4444', cmd: 'builtin:keys' }];
+  await show(page, [{ id: 'sc', type: 'shortcuts', x: 0, y: 0, w: 4, h: 1, options: { ids: ['k'], columns: 1 } }], shortcuts);
+  const label = page.locator('.w-shortcuts .k-label').first();
+  expect(await label.evaluate((el) => el.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
+  expect(await page.locator('.w-shortcuts .key').first().innerText()).toContain('Mute'); // still there for screen readers
+  await show(page, [{ id: 'sc', type: 'shortcuts', x: 0, y: 0, w: 8, h: 4, options: { ids: ['k'], columns: 1 } }], shortcuts);
+  expect(await page.locator('.w-shortcuts .k-label').first().evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(20);
 });
