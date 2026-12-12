@@ -21,7 +21,7 @@ html[data-theme="default"] {
   --text: #ffffff; --muted: rgba(255, 255, 255, .74); --dim: rgba(255, 255, 255, .46);
   --card: rgba(255, 255, 255, .14); --card-hi: rgba(255, 255, 255, .22); --line: rgba(255, 255, 255, .34);
   /* graph colours drawn from the sky itself: white, the clock's sun yellow, pale periwinkle and peach; status colours softened */
-  --cpu: #ffffff; --gpu: #fcd882; --ram: #b4c8ff; --net: #ffc08a; --up: #fcd882; --ok: #8be9ae; --err: #ff6b5e;
+  --cpu: #ffffff; --gpu: #fcd882; --ram: #b4c8ff; --net: #9ad7ff; --up: #fcd882; --ok: #8be9ae; --err: #ff6b5e; --swap: #ffffff;
   --clock: #fcd882; --glass-blur: 24px;
 }
 /* the same sky on <html>: upstream paints html with --bg, which showed as a thin light-blue line along the top and left edge */
@@ -54,6 +54,7 @@ html[data-theme="default"] .w.w-quotas,
 html[data-theme="default"] .w.w-processes,
 html[data-theme="default"] .w.w-shortcuts {
   background: linear-gradient(160deg, var(--glass-a, rgba(110, 140, 255, .34)), var(--glass-b, rgba(130, 150, 235, .14)));
+  background-color: rgba(18, 28, 92, .26); /* a cool tint under the glass, so white text and graph lines keep their contrast where the sky turns orange */
   -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, .32);
   border-radius: var(--card-radius, 22px); padding: 14px 16px;
@@ -201,3 +202,8 @@ html[data-theme="default"] .nv-ring #nvRing { stroke: #fff; }
 html[data-theme="default"] .nv-text span, html[data-theme="default"] .nv-text small, html[data-theme="default"] #navChip small, html[data-theme="default"] #ncX { color: rgba(255, 255, 255, .78); }
 html[data-theme="default"] .nv-btn { background: rgba(255, 255, 255, .22); color: #fff; }
 html[data-theme="default"] .nv-btn.go { background: #4772fa; color: #fff; }
+
+/* the process bars: white, not upstream's pink */
+html[data-theme="default"] .p-bar i { background: #fff; }
+/* the disk bars: upstream's slate grey is nearly invisible on the glass */
+html[data-theme="default"] .disks .meter .track i { background: #e8eeff; }
