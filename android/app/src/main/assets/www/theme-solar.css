@@ -43,7 +43,7 @@ html[data-theme="default"][dir="rtl"] .w-clock > .clock { justify-content: end; 
 html[data-theme="default"] .clock .hh { grid-column: 1; grid-row: 1 / span 2; }
 html[data-theme="default"] .clock .colon { grid-column: 2; grid-row: 1 / span 2; }
 html[data-theme="default"] .clock .mm { grid-column: 3; grid-row: 1 / span 2; }
-html[data-theme="default"] .date { font-family: "PB Rubik", system-ui, sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .03em; color: var(--date, #7580ee); }
+html[data-theme="default"] .date { font-family: "PB Rubik", system-ui, sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--date, rgba(255,255,255,.92)); }
 
 /* cards: frosted glass by default, because the panel's existing text is white */
 html[data-theme="default"] .w.card {
