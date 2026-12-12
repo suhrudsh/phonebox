@@ -70,12 +70,14 @@ test('an emoji the panel has no line icon for is drawn as a Lucide icon; other t
   const shortcuts = [
     { id: 'a', label: 'Pic', icon: '📸', color: '#6b7280', cmd: 'builtin:keys' },
     { id: 'c', label: 'Term', icon: '🐚', color: '#6b7280', cmd: 'builtin:keys' },
+    { id: 'd', label: 'Notion', icon: 'notion', color: '#6b7280', cmd: 'builtin:keys' },
     { id: 'b', label: 'Odd', icon: 'zzz', color: '#6b7280', cmd: 'builtin:keys' },
   ];
-  await show(page, [{ id: 'sc', type: 'shortcuts', x: 0, y: 0, w: 6, h: 3, options: { ids: ['a', 'c', 'b'], columns: 3 } }], shortcuts);
+  await show(page, [{ id: 'sc', type: 'shortcuts', x: 0, y: 0, w: 6, h: 3, options: { ids: ['a', 'c', 'd', 'b'], columns: 4 } }], shortcuts);
   await expect(page.locator('.w-shortcuts .key').first().locator('svg.ico[viewBox="0 0 24 24"]')).toBeVisible();
   await expect(page.locator('.w-shortcuts .key').nth(1).locator('svg.ico[viewBox="0 0 24 24"]')).toBeVisible();
-  const odd = page.locator('.w-shortcuts .key').nth(2).locator('.k-icon');
+  await expect(page.locator('.w-shortcuts .key').nth(2).locator('svg.ico[fill="currentColor"]')).toBeVisible(); // a brand mark: a filled shape
+  const odd = page.locator('.w-shortcuts .key').nth(3).locator('.k-icon');
   await expect(odd).toHaveText('zzz');
   await expect(odd).toBeVisible();
 });

@@ -215,11 +215,14 @@
 
   // A shortcut key whose emoji the panel has no line icon for is drawn from Lucide instead (the small set loads on first use).
   var EMOJI_EXTRA = {"📸":"camera","✉":"mail","📩":"mail","🔍":"search","🔎":"search","🔑":"key-round","🗝":"key-round","📌":"pin","📍":"map-pin","🗺":"map","✏":"pencil","✍":"pen-line","📋":"clipboard","📎":"paperclip","🔗":"link","🧲":"magnet","🔆":"sun","🔅":"sun-dim","🌈":"rainbow","🌟":"sparkles","✨":"sparkles","💤":"moon","🕹":"joystick","🎤":"mic","🎼":"music-4","🥁":"drum","🎸":"guitar","📚":"library","📖":"book-open","🔖":"bookmark","🏷":"tag","💰":"wallet","💳":"credit-card","🛒":"shopping-cart","🛍":"shopping-bag","🎁":"gift","🎉":"party-popper","🎈":"balloon","🧯":"fire-extinguisher","🔨":"hammer","⚓":"anchor","✈":"plane","🚲":"bike","🚌":"bus","🚆":"train-front","⏰":"alarm-clock","⏹":"square","⏺":"circle","⏏":"eject","🔁":"repeat","🔂":"repeat-1","🔃":"refresh-cw","🔄":"refresh-cw","⬇":"arrow-down","⬅":"arrow-left","➡":"arrow-right","↩":"undo-2","❤":"heart","💙":"heart","👍":"thumbs-up","👎":"thumbs-down","😴":"bed","🔭":"telescope","🔬":"microscope","💊":"pill","🩺":"stethoscope","🏥":"hospital","🧳":"briefcase","🏁":"flag","🚩":"flag","🔦":"flashlight","🕯":"flame","🪑":"armchair","🚽":"toilet","🧼":"soap-dispenser-droplet","🧴":"spray-can","🍔":"hamburger","🍕":"pizza","🍎":"apple","🍺":"beer","🍷":"wine","🥤":"cup-soda","🍿":"popcorn","🎂":"cake","🧊":"snowflake","♨":"waves","🌊":"waves","⛰":"mountain","🌲":"tree-pine","🌳":"tree-deciduous","🌸":"flower","🐶":"dog","🐱":"cat","🐟":"fish","🦋":"bug","🐝":"bug","🔐":"lock-keyhole","🔏":"lock-keyhole","👤":"user","👥":"users","🏢":"building-2","🏦":"landmark","🏫":"school","🛡":"shield","🔰":"shield-check","⚔":"swords","🔧":"wrench","⚖":"scale","💼":"briefcase","📤":"upload","📥":"download","⬆":"arrow-up","⏪":"rewind","⏫":"chevrons-up","⏬":"chevrons-down","🔼":"chevron-up","🔽":"chevron-down","◀":"chevron-left","▶":"play","⏯":"play","⏸":"pause","🔙":"arrow-left","🔛":"power","⏻":"power","⭕":"circle","🟢":"circle","🔵":"circle","🟡":"circle","🚫":"ban","⛔":"octagon-x","☑":"square-check","✔":"check","✖":"x","➖":"minus","❓":"circle-help","❗":"circle-alert","ℹ":"info","📲":"smartphone","☎":"phone","📠":"printer","🌐":"globe","🛰":"satellite","🚦":"traffic-cone","🧰":"toolbox","🪛":"screwdriver","🔩":"cog","🧱":"brick-wall","🪵":"trees","🏞":"image","🎥":"video","📼":"tv","🎞":"film","📀":"disc","💿":"disc","🔈":"volume","🔊":"volume-2","🐚":"square-terminal","📟":"terminal"};
+  // an icon typed by name (the Mac's icon field holds 8 characters): a Lucide stand-in, or a brand mark from Simple Icons
+  var NAME_ICON = {"vscode":"code","affinity":"pen-tool","music":"music"}, BRANDS = ["notion", "figma", "safari", "brave", "framer"];
   var iconsState = 0, iconQueue = [];
   function drawIcon(el) {
-    var name = el.getAttribute('data-lu'), body = window.__solarIcons && window.__solarIcons[name];
+    var name = el.getAttribute('data-lu'), body = window.__solarIcons && window.__solarIcons[name], brand = window.__solarBrands && window.__solarBrands[name];
     el.classList.remove('lu-wait');
-    if (!body) return; // not an icon name after all: the text stays as typed
+    if (brand) { el.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + brand + '"/></svg>'; return; }
+    if (!body) return; // not an icon after all: the text stays as typed
     el.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
   }
   function loadIcons(then) {
@@ -236,7 +239,8 @@
   function iconify() {
     iconPending = false;
     document.querySelectorAll('.w-shortcuts .k-icon:not([data-lu]), .w-button .k-icon:not([data-lu])').forEach(function (el) {
-      var t = el.children.length ? '' : EMOJI_EXTRA[el.textContent.replace(/\uFE0F/g, '').trim()] || ''; // an emoji the panel has no line icon for
+      var raw = el.children.length ? '' : el.textContent.replace(/\uFE0F/g, '').trim(), low = raw.toLowerCase();
+      var t = EMOJI_EXTRA[raw] || NAME_ICON[low] || (BRANDS.indexOf(low) >= 0 ? low : ''); // an emoji with no line icon, or a typed name
       if (!t) return;
       el.setAttribute('data-lu', t);
       el.classList.add('lu-wait');
