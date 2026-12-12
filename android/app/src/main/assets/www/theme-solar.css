@@ -20,9 +20,12 @@ html[data-theme="default"] {
   --bg: #5575ec;
   --text: #ffffff; --muted: rgba(255, 255, 255, .74); --dim: rgba(255, 255, 255, .46);
   --card: rgba(255, 255, 255, .14); --card-hi: rgba(255, 255, 255, .22); --line: rgba(255, 255, 255, .34);
-  --cpu: #0a84ff; --gpu: #30d158; --ram: #bf5af2; --net: #ff9f0a; --up: #64d2ff; --ok: #30d158; --err: #ff453a;
+  /* graph colours drawn from the sky itself: white, the clock's sun yellow, pale periwinkle and peach; status colours softened */
+  --cpu: #ffffff; --gpu: #fcd882; --ram: #b4c8ff; --net: #ffc08a; --up: #fcd882; --ok: #8be9ae; --err: #ff6b5e;
   --clock: #fcd882; --glass-blur: 24px;
 }
+/* the same sky on <html>: upstream paints html with --bg, which showed as a thin light-blue line along the top and left edge */
+html[data-theme="default"] { background: var(--sky, linear-gradient(180deg, var(--sky-0) 0%, var(--sky-1) 36%, var(--sky-2) 62%, var(--sky-3) 82%, var(--sky-4) 100%)) fixed; }
 html[data-theme="default"] body {
   /* --sky is set by theme-solar.js (the Solar Gradients sun-following sky); this fixed late-morning sky is the fallback */
   background: var(--sky, linear-gradient(180deg, var(--sky-0) 0%, var(--sky-1) 36%, var(--sky-2) 62%, var(--sky-3) 82%, var(--sky-4) 100%)) fixed;
@@ -65,6 +68,8 @@ html[data-theme="default"] .dot.on { box-shadow: none; }
 html[data-theme="default"] #ptitle { background: rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border: 1px solid rgba(255, 255, 255, .32); color: #fff; }
 html[data-theme="default"] .g-dial .bg, html[data-theme="default"] .q-dial .bg { stroke: rgba(255, 255, 255, .22); }
 html[data-theme="default"] .bt-bar { background: rgba(255, 255, 255, .24); }
+html[data-theme="default"] .bt-row .bt-bar i { background: #fff; }
+html[data-theme="default"] .bt-row.low .bt-bar i { background: #ff6b5e; }
 
 /* white cards: lists and controls, dark text on a white surface; their inner tiles take the pale blue-grey */
 html[data-theme="default"] .w.w-checklist,
